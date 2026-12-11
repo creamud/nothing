@@ -53,34 +53,38 @@
 
     .phone {
       position: relative;
-      width: min(334px, 100%, calc((100svh - 40px) * .488));
-      aspect-ratio: 334 / 684;
-      padding: 6px;
-      border: 1px solid #68616f;
-      border-radius: 46px;
-      background: #09080b;
-      box-shadow: inset 0 0 0 2px #302c35, 12px 16px 0 #10102026;
+      isolation: isolate;
+      width: min(334px, 100%, calc((100svh - 40px) * .478));
+      aspect-ratio: 334 / 699;
       animation: arrive .35s cubic-bezier(.2,.75,.3,1) both;
     }
-    .phone::before, .phone::after {
+    .hardware {
       position: absolute;
-      width: 3px;
-      border-radius: 3px;
-      background: #69606d;
-      content: "";
-    }
-    .phone::before { left: -3px; top: 20%; height: 10%; }
-    .phone::after { right: -3px; top: 23%; height: 9%; }
-
-    .screen {
-      position: relative;
+      inset: 0;
+      display: block;
       width: 100%;
       height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 .8px 1px #0d11184d) drop-shadow(2px 9px 13px #16172425);
+      pointer-events: none;
+    }
+    .screen {
+      position: absolute;
+      inset: 1.145% 2.994%;
       overflow: hidden;
       isolation: isolate;
-      border-radius: 39px;
-      background: var(--paper);
+      clip-path: url("#display-clip");
+      background: #101116;
       container-type: inline-size;
+    }
+    .screen::after {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      background: linear-gradient(148deg, #e8f3ff10 0%, #ffffff06 13%, transparent 36%);
+      box-shadow: inset .45px .6px 1px #e4edff40, inset -.5px -.65px 1px #0007;
+      pointer-events: none;
+      content: "";
     }
     .view, .lock-image, .chat { position: absolute; inset: 0; }
     .view.returning { animation: lock-in .38s cubic-bezier(.2,.75,.25,1) both; }
@@ -88,10 +92,10 @@
     .received { animation: alert-in .27s ease-out both; }
     .notification {
       position: absolute;
-      top: 36.47%;
+      top: 35.20%;
       left: 4.375%;
       width: 91.25%;
-      height: 10.42%;
+      height: 10.06%;
       padding: 0;
       border: 0;
       border-radius: 6cqw;
@@ -112,28 +116,41 @@
       position: relative;
       height: 13cqw;
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
-      padding: 0 7cqw 1cqw;
-      font-size: 4cqw;
+      padding: 0 7cqw;
+      font-size: 3.65cqw;
       font-weight: 650;
+      font-variant-numeric: tabular-nums;
     }
     .island {
       position: absolute;
-      top: 2.6cqw;
+      top: 3.125cqw;
       left: 50%;
-      width: 30cqw;
-      height: 8.6cqw;
+      width: 29.375cqw;
+      height: 8.125cqw;
       transform: translateX(-50%);
-      border-radius: 20px;
-      background: #09080b;
+      border-radius: 999px;
+      background: radial-gradient(circle 1.1cqw at 84% 50%, #536f9270 9%, #1c324080 28%, #090d13 53%, #08090c 81%);
+      box-shadow: inset 0 .45px #39404a50, 0 0 0 .4px #06080a80;
+    }
+    .status-icons { display: flex; align-items: center; gap: 1.6cqw; }
+    .signal {
+      display: flex;
+      align-items: flex-end;
+      gap: .36cqw;
+      height: 2.8cqw;
+    }
+    .signal i {
+      width: .67cqw;
+      height: calc(var(--bar) * .69cqw);
+      border-radius: .17cqw;
+      background: currentColor;
     }
     .battery {
       position: relative;
-      align-self: flex-end;
       width: 6.1cqw;
       height: 3.25cqw;
-      margin-bottom: .7cqw;
       padding: .45cqw;
       border: 1px solid #ffffffa0;
       border-radius: 1cqw;
@@ -248,10 +265,6 @@
       from { opacity: .35; transform: scale(.91); }
       to { opacity: 1; transform: scale(1); }
     }
-    @media (max-width: 390px), (max-height: 620px) {
-      .phone { border-radius: 34px; padding: 5px; }
-      .screen { border-radius: 28px; }
-    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
@@ -262,8 +275,43 @@
     <button id="start" class="start" type="button">do nothing</button>
 
     <div id="phone" class="phone" role="group" aria-label="iPhone" hidden>
+      <svg class="hardware" viewBox="0 0 334 699" aria-hidden="true" focusable="false">
+        <defs>
+          <path id="case-profile" d="M56 2H278C300 2 314 7 322.2 17.4C330 26 332 38 332 56V643C332 661 330 673 322.2 681.6C314 692 300 697 278 697H56C34 697 20 692 11.8 681.6C4 673 2 661 2 643V56C2 38 4 26 11.8 17.4C20 7 34 2 56 2Z"/>
+          <linearGradient id="titanium-rail" x2="100%" y2="82%">
+            <stop stop-color="#d5d5d2"/>
+            <stop offset=".22" stop-color="#747776"/>
+            <stop offset=".53" stop-color="#b5b4af"/>
+            <stop offset=".83" stop-color="#646767"/>
+            <stop offset="1" stop-color="#adaeaa"/>
+          </linearGradient>
+          <linearGradient id="rail-highlight" x2="7%" y2="100%">
+            <stop stop-color="#fff" stop-opacity=".72"/>
+            <stop offset=".39" stop-color="#f4f4ed" stop-opacity=".16"/>
+            <stop offset=".88" stop-color="#edf2fa" stop-opacity=".32"/>
+            <stop offset="1" stop-color="#edf2fa" stop-opacity=".12"/>
+          </linearGradient>
+          <clipPath id="display-clip" clipPathUnits="objectBoundingBox">
+            <path d="M.151 0H.849C.905 0 .946 .007 .968 .021C.993 .036 1 .055 1 .075V.925C1 .945 .993 .964 .968 .979C.946 .993 .905 1 .849 1H.151C.095 1 .054 .993 .032 .979C.007 .964 0 .945 0 .925V.075C0 .055 .007 .036 .032 .021C.054 .007 .095 0 .151 0Z"/>
+          </clipPath>
+        </defs>
+        <g fill="#686b69" stroke="#373a39" stroke-width=".45">
+          <rect x="-.4" y="114" width="3.3" height="18" rx="1.2"/>
+          <rect x="-.55" y="147" width="3.4" height="32" rx="1.25"/>
+          <rect x="-.55" y="188" width="3.4" height="32" rx="1.25"/>
+          <rect x="331" y="166" width="3.6" height="49" rx="1.25"/>
+          <rect x="331.2" y="455" width="2.35" height="31" rx="1"/>
+        </g>
+        <use href="#case-profile" fill="#08090b" stroke="#454746" stroke-width="3.25"/>
+        <use href="#case-profile" fill="none" stroke="url(#titanium-rail)" stroke-width="2.45"/>
+        <use href="#case-profile" fill="none" stroke="url(#rail-highlight)" stroke-width=".52"/>
+        <use href="#case-profile" transform="translate(3.7 3.7) scale(.97784 .98941)" fill="none" stroke="#303232" stroke-width=".9"/>
+        <path d="M2 82v3m330-3v3M2 616v3m330-3v3" stroke="#202323" stroke-width="1.8" opacity=".85"/>
+        <path d="M153 5.8h28" stroke="#343738" stroke-width="1.25" stroke-linecap="round"/>
+        <path d="M154 5.55h26" stroke="#070809" stroke-width=".65" stroke-linecap="round"/>
+      </svg>
       <div class="screen">
-        <section id="lock" class="view" aria-label="Kilit ekranı, 2 Nisan 2026, 00:10" lang="tr">
+        <section id="lock" class="view" aria-label="Lock screen, April 2, 2026, 12:10 AM">
           <img id="quiet" class="lock-image" alt="">
           <img id="received" class="lock-image received" alt="" hidden>
           <button id="notification" class="notification" type="button" aria-label="my baby ❤️: heyy look at this" hidden></button>
@@ -272,7 +320,11 @@
         <section id="chat" class="chat" aria-labelledby="contact-name" hidden>
           <header class="chat-top">
             <div class="status" aria-hidden="true">
-              <span>00:10</span><span class="island"></span><span class="battery"></span>
+              <span>12:10 AM</span><span class="island"></span>
+              <span class="status-icons">
+                <span class="signal"><i style="--bar: 1"></i><i style="--bar: 2"></i><i style="--bar: 3"></i><i style="--bar: 4"></i></span>
+                <span class="battery"></span>
+              </span>
             </div>
             <div class="contact">
               <button id="back" class="back" type="button" aria-label="Back to lock screen"></button>
@@ -282,10 +334,10 @@
           </header>
           <div class="messages">
             <p class="day">Today</p>
-            <p class="bubble">heyy look at this <time datetime="00:10">00:10</time></p>
+            <p class="bubble">heyy look at this <time datetime="00:10">12:10 AM</time></p>
             <button id="photo" class="bubble photo" type="button" aria-label="Open the lock screen photo">
-              <img id="thumbnail" alt="iPhone lock screen with a notification from my baby ❤️ saying heyy look at this" width="320" height="672">
-              <time datetime="00:10">00:10</time>
+              <img id="thumbnail" alt="iPhone lock screen with a notification from my baby ❤️ saying heyy look at this" width="320" height="696">
+              <time datetime="00:10">12:10 AM</time>
             </button>
           </div>
           <div class="chat-bottom" aria-hidden="true"><span class="home-line"></span></div>
@@ -307,11 +359,14 @@
     const back = document.querySelector("#back");
 
     // Use the same rendered image for the lock screen and the photo in the chat.
+    const screenWidth = 320;
+    const screenHeight = 696;
+    const screenScale = 3;
     const canvas = document.createElement("canvas");
-    canvas.width = 960;
-    canvas.height = 2016;
+    canvas.width = screenWidth * screenScale;
+    canvas.height = screenHeight * screenScale;
     const ctx = canvas.getContext("2d");
-    ctx.scale(3, 3);
+    ctx.scale(screenScale, screenScale);
 
     function rounded(x, y, width, height, radius, color) {
       ctx.fillStyle = color;
@@ -329,29 +384,38 @@
 
     function renderLockScreen(wallpaper) {
       ctx.fillStyle = "#242631";
-      ctx.fillRect(0, 0, 320, 672);
+      ctx.fillRect(0, 0, screenWidth, screenHeight);
 
       if (wallpaper) {
-        const scale = Math.max(320 / wallpaper.naturalWidth, 672 / wallpaper.naturalHeight);
+        const scale = Math.max(screenWidth / wallpaper.naturalWidth, screenHeight / wallpaper.naturalHeight);
         const width = wallpaper.naturalWidth * scale;
         const height = wallpaper.naturalHeight * scale;
-        ctx.drawImage(wallpaper, (320 - width) / 2, (672 - height) / 2, width, height);
+        ctx.drawImage(wallpaper, (screenWidth - width) / 2, (screenHeight - height) / 2, width, height);
       }
 
       const white = "#f6fcff";
-      rounded(112, 8, 96, 28, 14, "#101020");
-      label("00:10", 24, 30, 13, 650, white);
-      for (let bar = 0; bar < 4; bar++) {
-        rounded(253 + bar * 4, 27 - bar * 2, 2.6, 3 + bar * 2, 1, white);
-      }
-      rounded(274, 19, 21, 11, 3.8, "#f6fcff9c");
-      rounded(275, 20, 19, 9, 2.5, "#263e51");
-      rounded(276, 21, 15, 7, 1.6, white);
-      rounded(296, 22, 2, 5, 1, "#f6fcff9c");
+      rounded(112.7, 9.7, 94.6, 26.6, 13.3, "#354048");
+      rounded(113, 10, 94, 26, 13, "#08090c");
+      const lens = ctx.createRadialGradient(191.2, 22.6, .2, 192, 23, 3.5);
+      lens.addColorStop(0, "#536f9270");
+      lens.addColorStop(.34, "#1c324080");
+      lens.addColorStop(.72, "#090d13");
+      lens.addColorStop(1, "#08090c");
+      rounded(188.5, 19.5, 7, 7, 3.5, lens);
 
-      label("2 Nisan 2026", 160, 104, 16, 560, white, "center");
-      label("00:10", 160, 177, 76, 670, white, "center");
-      rounded(105, 657, 110, 4, 2, white);
+      label("12:10 AM", 23, 27, 11.7, 650, white);
+      for (let bar = 0; bar < 4; bar++) {
+        const height = (bar + 1) * 2.2;
+        rounded(255 + bar * 3.3, 27 - height, 2.15, height, .55, white);
+      }
+      rounded(273, 17, 19.5, 10.4, 3.2, "#f6fcff9c");
+      rounded(273.8, 17.8, 17.9, 8.8, 2.4, "#242631");
+      rounded(274.6, 18.6, 13.6, 7.2, 1.5, white);
+      rounded(293.4, 20, 1.6, 4.4, .8, "#f6fcff9c");
+
+      label("April 2, 2026", 160, 104, 16, 560, white, "center");
+      label("12:10 AM", 160, 177, 58, 670, white, "center");
+      rounded(105, screenHeight - 15, 110, 4, 2, white);
 
       quiet.src = canvas.toDataURL("image/png");
 
