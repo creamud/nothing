@@ -90,7 +90,7 @@
     .view, .lock-image, .chat { position: absolute; inset: 0; }
     .view.returning { animation: lock-in .38s cubic-bezier(.2,.75,.25,1) both; }
     .lock-image { display: block; width: 100%; height: 100%; }
-    .received { animation: alert-in .27s ease-out both; }
+    .received.arriving { animation: alert-in .27s ease-out both; }
     .notification {
       position: absolute;
       top: 35.20%;
@@ -111,6 +111,18 @@
       color: #262d26;
       background: #387758 url("./chat-wallpaper.jpg") center / cover no-repeat;
       animation: chat-in .34s cubic-bezier(.2,.75,.25,1) both;
+      transition: filter .24s ease;
+    }
+    .opening-photo .chat { filter: brightness(.68); }
+    .photo-zoom {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      transform-origin: top left;
+      pointer-events: none;
     }
     .chat-top { color: #f9f7ea; background: #255746; }
     .status {
@@ -343,6 +355,7 @@
           </div>
           <div class="chat-bottom" aria-hidden="true"><span class="home-line"></span></div>
         </section>
+        <img id="photo-zoom" class="photo-zoom" alt="" hidden>
       </div>
     </div>
   </main>
@@ -357,6 +370,8 @@
     const chat = document.querySelector("#chat");
     const photo = document.querySelector("#photo");
     const thumbnail = document.querySelector("#thumbnail");
+    const photoZoom = document.querySelector("#photo-zoom");
+    const screen = photoZoom.parentElement;
     const back = document.querySelector("#back");
 
     // Use the same rendered image for the lock screen and the photo in the chat.
@@ -440,6 +455,7 @@
       const screenshot = canvas.toDataURL("image/png");
       received.src = screenshot;
       thumbnail.src = screenshot;
+      photoZoom.src = screenshot;
     }
 
     renderLockScreen();
@@ -448,6 +464,7 @@
     wallpaper.src = "./wallpaper.jpg";
 
     function showNotification() {
+      received.classList.add("arriving");
       received.hidden = false;
       notification.hidden = false;
       notification.focus({ preventScroll: true });
@@ -456,15 +473,53 @@
     function openChat() {
       lock.hidden = true;
       lock.classList.remove("returning");
+      received.classList.remove("arriving");
       chat.hidden = false;
       photo.focus({ preventScroll: true });
     }
 
-    function returnToLock() {
+    function returnToLock(animate = false) {
       chat.hidden = true;
-      lock.classList.add("returning");
+      lock.classList.toggle("returning", animate);
       lock.hidden = false;
       notification.focus({ preventScroll: true });
+    }
+
+    function openPhoto() {
+      if (chat.inert) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !photoZoom.animate) {
+        returnToLock();
+        return;
+      }
+
+      const from = thumbnail.getBoundingClientRect();
+      const to = screen.getBoundingClientRect();
+      const scaleX = from.width / to.width;
+      const scaleY = from.height / to.height;
+      const offsetX = (from.left - to.left) / to.width * 100;
+      const offsetY = (from.top - to.top) / to.height * 100;
+      const radius = parseFloat(getComputedStyle(thumbnail).borderTopLeftRadius);
+
+      chat.inert = true;
+      screen.classList.add("opening-photo");
+      photoZoom.hidden = false;
+      const zoom = photoZoom.animate([
+        {
+          transform: `translate(${offsetX}%, ${offsetY}%) scale(${scaleX}, ${scaleY})`,
+          borderRadius: `${radius / scaleX}px / ${radius / scaleY}px`
+        },
+        { transform: "none", borderRadius: "0px" }
+      ], { duration: 450, easing: "cubic-bezier(.22,.72,.21,1)", fill: "both" });
+
+      function finishOpening() {
+        returnToLock();
+        photoZoom.hidden = true;
+        screen.classList.remove("opening-photo");
+        chat.inert = false;
+        zoom.cancel();
+      }
+
+      zoom.finished.then(finishOpening, finishOpening);
     }
 
     start.addEventListener("click", () => {
@@ -473,8 +528,8 @@
       window.setTimeout(showNotification, 320);
     });
     notification.addEventListener("click", openChat);
-    photo.addEventListener("click", returnToLock);
-    back.addEventListener("click", returnToLock);
+    photo.addEventListener("click", openPhoto);
+    back.addEventListener("click", () => returnToLock(true));
   </script>
 </body>
 </html>
