@@ -104,9 +104,7 @@
       display: flex;
       flex-direction: column;
       color: #262d26;
-      background-color: #e9e3cd;
-      background-image: radial-gradient(circle, #64765824 1px, transparent 1.5px);
-      background-size: 13px 13px;
+      background: #387758 url("./chat-wallpaper.jpg") center / cover no-repeat;
       animation: chat-in .34s cubic-bezier(.2,.75,.25,1) both;
     }
     .chat-top { color: #f9f7ea; background: #255746; }
@@ -329,93 +327,59 @@
       ctx.fillText(value, x, y);
     }
 
-    function waterDrop(x, y, width, height, tilt) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(tilt);
+    function renderLockScreen(wallpaper) {
+      ctx.fillStyle = "#242631";
+      ctx.fillRect(0, 0, 320, 672);
 
-      const glass = ctx.createRadialGradient(0, height * .48, 0, 0, 0, width);
-      glass.addColorStop(0, "#f3fbffe0");
-      glass.addColorStop(.48, "#c5d5de68");
-      glass.addColorStop(.78, "#637f90a0");
-      glass.addColorStop(1, "#263f51db");
-      ctx.beginPath();
-      ctx.ellipse(0, 0, width, height, 0, 0, Math.PI * 2);
-      ctx.shadowColor = "#263b4baa";
-      ctx.shadowBlur = 9;
-      ctx.shadowOffsetY = 3;
-      ctx.fillStyle = glass;
-      ctx.fill();
-      ctx.shadowColor = "transparent";
+      if (wallpaper) {
+        const scale = Math.max(320 / wallpaper.naturalWidth, 672 / wallpaper.naturalHeight);
+        const width = wallpaper.naturalWidth * scale;
+        const height = wallpaper.naturalHeight * scale;
+        ctx.drawImage(wallpaper, (320 - width) / 2, (672 - height) / 2, width, height);
+      }
 
+      const white = "#f6fcff";
+      rounded(112, 8, 96, 28, 14, "#101020");
+      label("00:10", 24, 30, 13, 650, white);
+      for (let bar = 0; bar < 4; bar++) {
+        rounded(253 + bar * 4, 27 - bar * 2, 2.6, 3 + bar * 2, 1, white);
+      }
+      rounded(274, 19, 21, 11, 3.8, "#f6fcff9c");
+      rounded(275, 20, 19, 9, 2.5, "#263e51");
+      rounded(276, 21, 15, 7, 1.6, white);
+      rounded(296, 22, 2, 5, 1, "#f6fcff9c");
+
+      label("2 Nisan 2026", 160, 104, 16, 560, white, "center");
+      label("00:10", 160, 177, 76, 670, white, "center");
+      rounded(105, 657, 110, 4, 2, white);
+
+      quiet.src = canvas.toDataURL("image/png");
+
+      rounded(14, 247, 292, 70, 19, "#10102026");
+      rounded(14, 245, 292, 70, 19, "#f5f4eb");
+      rounded(26, 261, 36, 36, 10, "#3b7356");
+      rounded(33, 270, 22, 16, 5, "#fbf7ec");
+      ctx.fillStyle = "#fbf7ec";
       ctx.beginPath();
-      ctx.ellipse(-width * .25, -height * .55, width * .44, height * .13, -.15, 0, Math.PI * 2);
-      ctx.fillStyle = "#f6fcff98";
+      ctx.moveTo(36, 284);
+      ctx.lineTo(36, 289);
+      ctx.lineTo(42, 284);
       ctx.fill();
-      ctx.restore();
+      rounded(37, 275, 14, 2, 1, "#3b7356");
+      rounded(37, 279, 9, 2, 1, "#3b7356");
+      label("my baby ❤️", 73, 275, 15, 700, "#2a202c");
+      label("heyy look at this", 73, 295, 15, 450, "#352a37");
+      label("now", 290, 274, 12, 500, "#685b69", "right");
+
+      const screenshot = canvas.toDataURL("image/png");
+      received.src = screenshot;
+      thumbnail.src = screenshot;
     }
 
-    const wallpaper = ctx.createLinearGradient(28, 0, 249, 672);
-    wallpaper.addColorStop(0, "#192b3b");
-    wallpaper.addColorStop(.29, "#4c6679");
-    wallpaper.addColorStop(.66, "#a9bdc9");
-    wallpaper.addColorStop(1, "#607b8e");
-    ctx.fillStyle = wallpaper;
-    ctx.fillRect(0, 0, 320, 672);
-    const reflectedLight = ctx.createRadialGradient(230, 426, 3, 230, 426, 225);
-    reflectedLight.addColorStop(0, "#effaff83");
-    reflectedLight.addColorStop(1, "#effaff00");
-    ctx.fillStyle = reflectedLight;
-    ctx.fillRect(0, 0, 320, 672);
-    const droplets = [
-      [30, 86, 4, 3, -.1], [280, 88, 8, 6, .2], [52, 174, 10, 7, -.4],
-      [292, 182, 16, 11, .4], [12, 225, 7, 5, .1], [213, 216, 5, 4, .2],
-      [310, 352, 26, 16, -.3], [51, 361, 21, 16, -.2], [111, 365, 6, 5, .3],
-      [197, 372, 12, 8, .4], [256, 397, 11, 8, .3], [85, 414, 8, 6, -.2],
-      [132, 444, 29, 21, -.48], [24, 460, 13, 9, .1], [273, 465, 25, 17, .1],
-      [202, 477, 6, 4, -.2], [68, 496, 6, 5, .3], [19, 524, 37, 25, -.35],
-      [234, 523, 17, 12, -.24], [160, 536, 14, 9, .3], [302, 539, 9, 6, .2],
-      [98, 559, 12, 8, -.2], [195, 574, 7, 6, .3], [267, 591, 32, 23, -.34],
-      [33, 603, 10, 7, -.2], [126, 625, 23, 16, .35], [211, 641, 9, 6, -.2]
-    ];
-    for (const drop of droplets) waterDrop(...drop);
-
-    const white = "#f6fcff";
-    rounded(112, 8, 96, 28, 14, "#101020");
-    label("00:10", 24, 30, 13, 650, white);
-    for (let bar = 0; bar < 4; bar++) {
-      rounded(253 + bar * 4, 27 - bar * 2, 2.6, 3 + bar * 2, 1, white);
-    }
-    rounded(274, 19, 21, 11, 3.8, "#f6fcff9c");
-    rounded(275, 20, 19, 9, 2.5, "#263e51");
-    rounded(276, 21, 15, 7, 1.6, white);
-    rounded(296, 22, 2, 5, 1, "#f6fcff9c");
-
-    label("2 Nisan 2026", 160, 104, 16, 560, white, "center");
-    label("00:10", 160, 177, 76, 670, white, "center");
-    rounded(105, 657, 110, 4, 2, white);
-
-    quiet.src = canvas.toDataURL("image/png");
-
-    rounded(14, 247, 292, 70, 19, "#10102026");
-    rounded(14, 245, 292, 70, 19, "#f5f4eb");
-    rounded(26, 261, 36, 36, 10, "#3b7356");
-    rounded(33, 270, 22, 16, 5, "#fbf7ec");
-    ctx.fillStyle = "#fbf7ec";
-    ctx.beginPath();
-    ctx.moveTo(36, 284);
-    ctx.lineTo(36, 289);
-    ctx.lineTo(42, 284);
-    ctx.fill();
-    rounded(37, 275, 14, 2, 1, "#3b7356");
-    rounded(37, 279, 9, 2, 1, "#3b7356");
-    label("my baby ❤️", 73, 275, 15, 700, "#2a202c");
-    label("heyy look at this", 73, 295, 15, 450, "#352a37");
-    label("now", 290, 274, 12, 500, "#685b69", "right");
-
-    const screenshot = canvas.toDataURL("image/png");
-    received.src = screenshot;
-    thumbnail.src = screenshot;
+    renderLockScreen();
+    const wallpaper = new Image();
+    wallpaper.addEventListener("load", () => renderLockScreen(wallpaper), { once: true });
+    wallpaper.src = "./wallpaper.jpg";
 
     function showNotification() {
       received.hidden = false;
