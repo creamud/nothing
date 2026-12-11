@@ -3,13 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light">
   <title>nothing</title>
   <style>
     :root {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: #f8f3eb;
-      background: #131119;
+      --paper: #dfe1d5;
+      --ink: #101020;
+      --accent: #ed3025;
+      color: var(--ink);
+      background: var(--paper);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -20,39 +23,53 @@
       min-height: 100vh;
       min-height: 100svh;
       display: grid;
+      grid-template-columns: 55% minmax(0, 1fr);
+      align-items: center;
+    }
+
+    .wordmark {
+      margin: 0;
+      padding: .12em 0 .25em;
+      overflow: hidden;
+      font: 800 min(29vw, 34svh)/.82 "Helvetica Neue", Helvetica, Arial, sans-serif;
+      letter-spacing: -.09em;
+    }
+    .wordmark span { display: block; margin-left: -.055em; }
+    .wordmark span:first-child { color: var(--accent); }
+
+    .stage {
+      display: grid;
       place-items: center;
-      padding: 16px;
-      background:
-        radial-gradient(ellipse at 50% 43%, #27212f 0, transparent 53%),
-        #131119;
+      padding: 20px clamp(16px, 4vw, 64px) 20px 0;
     }
 
     button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-    button:focus-visible { outline: 2px solid #f6ceff; outline-offset: 5px; }
+    button:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 
     .start {
-      padding: 15px 34px 16px;
-      border: 1px solid #fff8ef;
-      border-radius: 999px;
-      color: #201922;
-      background: #f4ece4;
-      box-shadow: 0 4px 28px #efc7ff24, 0 14px 28px #0a070c44;
-      font-size: 1.02rem;
-      font-weight: 620;
-      transition: background .18s, transform .18s;
+      min-width: 10rem;
+      padding: 13px 24px 14px;
+      border: 2px solid var(--ink);
+      border-radius: 0;
+      color: var(--ink);
+      background: var(--paper);
+      box-shadow: 5px 5px 0 var(--ink);
+      font-size: 1rem;
+      font-weight: 750;
+      transition: background .18s, transform .18s, box-shadow .18s;
     }
-    .start:hover { background: #fff8f2; transform: translateY(-2px); }
-    .start:active { transform: scale(.98); }
+    .start:hover { background: var(--accent); transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+    .start:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
 
     .phone {
       position: relative;
-      width: min(334px, 100%, calc((100svh - 32px) * .488));
+      width: min(334px, 100%, calc((100svh - 40px) * .488));
       aspect-ratio: 334 / 684;
       padding: 6px;
       border: 1px solid #68616f;
       border-radius: 46px;
       background: #09080b;
-      box-shadow: inset 0 0 0 2px #302c35, 0 25px 70px #0009, 0 0 72px #8851ab29;
+      box-shadow: inset 0 0 0 2px #302c35, 12px 16px 0 #10102026;
       animation: arrive .35s cubic-bezier(.2,.75,.3,1) both;
     }
     .phone::before, .phone::after {
@@ -72,7 +89,7 @@
       overflow: hidden;
       isolation: isolate;
       border-radius: 39px;
-      background: #151026;
+      background: var(--paper);
       container-type: inline-size;
     }
     .view, .lock-image, .chat { position: absolute; inset: 0; }
@@ -243,6 +260,28 @@
       from { opacity: .35; transform: scale(.91); }
       to { opacity: 1; transform: scale(1); }
     }
+    @media (max-width: 640px) {
+      body {
+        position: relative;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: 1fr auto;
+      }
+      .wordmark { font-size: min(46vw, 25svh); }
+      .stage { padding: 20px 24px 36px; }
+      body:has(.phone:not([hidden])) {
+        grid-template-rows: 1fr;
+      }
+      body:has(.phone:not([hidden])) .wordmark {
+        position: absolute;
+        inset: 0;
+        align-content: center;
+        opacity: .13;
+      }
+      body:has(.phone:not([hidden])) .stage {
+        position: relative;
+        padding: 20px 24px;
+      }
+    }
     @media (max-width: 390px), (max-height: 620px) {
       .phone { border-radius: 34px; padding: 5px; }
       .screen { border-radius: 28px; }
@@ -253,37 +292,41 @@
   </style>
 </head>
 <body>
-  <button id="start" class="start" type="button">do nothing</button>
+  <h1 class="wordmark" aria-label="nothing"><span aria-hidden="true">no</span><span aria-hidden="true">th</span><span aria-hidden="true">ing</span></h1>
 
-  <main id="phone" class="phone" aria-label="iPhone" hidden>
-    <div class="screen">
-      <section id="lock" class="view" aria-label="Lock screen, Friday December 11, 23:41">
-        <img id="quiet" class="lock-image" alt="">
-        <img id="received" class="lock-image received" alt="" hidden>
-        <button id="notification" class="notification" type="button" aria-label="my baby ❤️: heyy look at this" hidden></button>
-      </section>
+  <main class="stage">
+    <button id="start" class="start" type="button">do nothing</button>
 
-      <section id="chat" class="chat" aria-labelledby="contact-name" hidden>
-        <header class="chat-top">
-          <div class="status" aria-hidden="true">
-            <span>23:41</span><span class="island"></span><span class="battery"></span>
+    <div id="phone" class="phone" role="group" aria-label="iPhone" hidden>
+      <div class="screen">
+        <section id="lock" class="view" aria-label="Lock screen, Friday December 11, 23:41">
+          <img id="quiet" class="lock-image" alt="">
+          <img id="received" class="lock-image received" alt="" hidden>
+          <button id="notification" class="notification" type="button" aria-label="my baby ❤️: heyy look at this" hidden></button>
+        </section>
+
+        <section id="chat" class="chat" aria-labelledby="contact-name" hidden>
+          <header class="chat-top">
+            <div class="status" aria-hidden="true">
+              <span>23:41</span><span class="island"></span><span class="battery"></span>
+            </div>
+            <div class="contact">
+              <button id="back" class="back" type="button" aria-label="Back to lock screen"></button>
+              <span class="avatar" aria-hidden="true">♥</span>
+              <h2 id="contact-name" class="name">my baby ❤️</h2>
+            </div>
+          </header>
+          <div class="messages">
+            <p class="day">Today</p>
+            <p class="bubble">heyy look at this <time datetime="23:41">23:41</time></p>
+            <button id="photo" class="bubble photo" type="button" aria-label="Open the lock screen photo">
+              <img id="thumbnail" alt="iPhone lock screen with a notification from my baby ❤️ saying heyy look at this" width="320" height="672">
+              <time datetime="23:41">23:41</time>
+            </button>
           </div>
-          <div class="contact">
-            <button id="back" class="back" type="button" aria-label="Back to lock screen"></button>
-            <span class="avatar" aria-hidden="true">♥</span>
-            <h1 id="contact-name" class="name">my baby ❤️</h1>
-          </div>
-        </header>
-        <div class="messages">
-          <p class="day">Today</p>
-          <p class="bubble">heyy look at this <time datetime="23:41">23:41</time></p>
-          <button id="photo" class="bubble photo" type="button" aria-label="Open the lock screen photo">
-            <img id="thumbnail" alt="iPhone lock screen with a notification from my baby ❤️ saying heyy look at this" width="320" height="672">
-            <time datetime="23:41">23:41</time>
-          </button>
-        </div>
-        <div class="chat-bottom" aria-hidden="true"><span class="home-line"></span></div>
-      </section>
+          <div class="chat-bottom" aria-hidden="true"><span class="home-line"></span></div>
+        </section>
+      </div>
     </div>
   </main>
 
@@ -320,62 +363,33 @@
       ctx.fillText(value, x, y);
     }
 
-    function glow(x, y, radius, color) {
-      const gradient = ctx.createRadialGradient(x, y, 1, x, y, radius);
-      gradient.addColorStop(0, color);
-      gradient.addColorStop(1, "transparent");
-      ctx.fillStyle = gradient;
-      ctx.fillRect(0, 0, 320, 672);
-    }
-
-    function ribbon(x, y, radiusX, radiusY, rotation, stops) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(rotation);
-      const gradient = ctx.createLinearGradient(0, -radiusY, 0, radiusY);
-      for (const [position, color] of stops) gradient.addColorStop(position, color);
-      ctx.fillStyle = gradient;
-      ctx.beginPath();
-      ctx.ellipse(0, 0, radiusX, radiusY, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    }
-
-    const wallpaper = ctx.createLinearGradient(0, 0, 320, 672);
-    wallpaper.addColorStop(0, "#151637");
-    wallpaper.addColorStop(.5, "#261b44");
-    wallpaper.addColorStop(1, "#1b0a29");
-    ctx.fillStyle = wallpaper;
+    const palette = getComputedStyle(document.documentElement);
+    const paper = palette.getPropertyValue("--paper").trim();
+    const ink = palette.getPropertyValue("--ink").trim();
+    const accent = palette.getPropertyValue("--accent").trim();
+    ctx.fillStyle = paper;
     ctx.fillRect(0, 0, 320, 672);
-    glow(247, 130, 260, "#603e8c");
-    ribbon(176, 486, 340, 142, -.55, [
-      [0, "#e07aa4"], [.18, "#a34d87"], [.48, "#52295e"], [1, "#201333"]
-    ]);
-    ribbon(150, 529, 332, 121, -.54, [
-      [0, "#3a235a"], [.26, "#6b49a0"], [.64, "#321f61"], [1, "#170d35"]
-    ]);
-    ribbon(217, 644, 330, 116, -.43, [
-      [0, "#bc73ab"], [.24, "#77447e"], [.63, "#3d2356"], [1, "#1e0f38"]
-    ]);
-    glow(37, 565, 250, "#2410449c");
+    label("no", -18, 494, 268, 850, accent);
+    label("thing", -14, 645, 152, 850, ink);
 
-    rounded(112, 8, 96, 28, 14, "#0a090f");
-    label("23:41", 24, 30, 13, 650, "#fff4ff");
+    rounded(112, 8, 96, 28, 14, ink);
+    label("23:41", 24, 30, 13, 650, ink);
     for (let bar = 0; bar < 4; bar++) {
-      rounded(253 + bar * 4, 27 - bar * 2, 2.6, 3 + bar * 2, 1, "#fff4ff");
+      rounded(253 + bar * 4, 27 - bar * 2, 2.6, 3 + bar * 2, 1, ink);
     }
-    rounded(274, 19, 21, 11, 3.8, "#fff4ff90");
-    rounded(275, 20, 19, 9, 2.5, "#281d44");
-    rounded(276, 21, 15, 7, 1.6, "#fff4ff");
-    rounded(296, 22, 2, 5, 1, "#fff4ff90");
+    rounded(274, 19, 21, 11, 3.8, ink);
+    rounded(275, 20, 19, 9, 2.5, paper);
+    rounded(276, 21, 15, 7, 1.6, ink);
+    rounded(296, 22, 2, 5, 1, ink);
 
-    label("Friday, December 11", 160, 104, 16, 560, "#ede0f6", "center");
-    label("23:41", 160, 177, 76, 670, "#f3d9f1", "center");
-    rounded(105, 657, 110, 4, 2, "#fff2fae6");
+    label("Friday, December 11", 160, 104, 16, 560, ink, "center");
+    label("23:41", 160, 177, 76, 670, ink, "center");
+    rounded(105, 657, 110, 4, 2, ink);
 
     quiet.src = canvas.toDataURL("image/png");
 
-    rounded(14, 245, 292, 70, 19, "#f5e9f2");
+    rounded(14, 247, 292, 70, 19, "#10102026");
+    rounded(14, 245, 292, 70, 19, "#f5f4eb");
     rounded(26, 261, 36, 36, 10, "#3b7356");
     rounded(33, 270, 22, 16, 5, "#fbf7ec");
     ctx.fillStyle = "#fbf7ec";
